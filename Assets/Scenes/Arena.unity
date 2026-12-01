@@ -4322,7 +4322,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   totalWaves: 10
-  buildPhaseDuration: 70
+  buildPhaseDuration: 50
   playerRespawnDelay: 3
 --- !u!4 &1643292190
 Transform:
