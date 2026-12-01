@@ -11,6 +11,9 @@ public class TurretPlacer : MonoBehaviour
     [SerializeField] private Vector2 buildAreaMax = new Vector2(11f, 5f);
     [SerializeField] private Vector2 occupancyCheckSize = new Vector2(0.85f, 0.85f);
 
+    [Header("Economy")]
+    [SerializeField] private ScrapWallet wallet;
+
     [Header("Preview")]
     [SerializeField] private SpriteRenderer ghost;
     [SerializeField] private Color validColor = new Color(0f, 1f, 0f, 0.4f);
@@ -37,7 +40,7 @@ public class TurretPlacer : MonoBehaviour
         }
 
         Vector2 cell = GetMouseCell();
-        bool valid = IsCellBuildable(cell) && GameManager.Instance.Scrap >= SelectedPrefab.Cost;
+        bool valid = IsCellBuildable(cell) && wallet.Scrap >= SelectedPrefab.Cost;
 
         ghost.gameObject.SetActive(true);
         ghost.transform.position = cell;
@@ -63,7 +66,7 @@ public class TurretPlacer : MonoBehaviour
         return CanBuild
             && prefab != null
             && IsCellBuildable(cell)
-            && GameManager.Instance.Scrap >= prefab.Cost;
+            && wallet.Scrap >= prefab.Cost;
     }
 
     public Turret GetTurretAtMouse()
@@ -82,10 +85,11 @@ public class TurretPlacer : MonoBehaviour
     public Turret PlaceTurret(Turret prefab, Vector2 cell)
     {
         if (!IsCellBuildable(cell)) return null;
-        if (!GameManager.Instance.TrySpendScrap(prefab.Cost)) return null;
+        if (!wallet.TrySpend(prefab.Cost)) return null;
 
         Turret turret = Instantiate(prefab, cell, Quaternion.identity);
         turret.SourcePrefab = prefab;
+        GameEvents.RaiseTurretPlaced();
         return turret;
     }
 
@@ -93,7 +97,7 @@ public class TurretPlacer : MonoBehaviour
     {
         if (turret == null) return;
 
-        if (refund) GameManager.Instance.AddScrap(turret.Cost);
+        if (refund) wallet.Add(turret.Cost);
         turret.Remove();
     }
 

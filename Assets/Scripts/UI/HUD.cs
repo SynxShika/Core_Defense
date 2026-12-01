@@ -9,22 +9,24 @@ public class HUD : MonoBehaviour
     [SerializeField] private GameObject startWaveButton;
     [SerializeField] private GameObject endPanel;
     [SerializeField] private TMP_Text endText;
+    [SerializeField] private ScrapWallet wallet;
 
     private void OnEnable()
     {
         GameManager gm = GameManager.Instance;
         gm.OnWaveChanged += UpdateWave;
-        gm.OnScrapChanged += UpdateScrap;
         gm.OnStateChanged += UpdateState;
+        wallet.OnScrapChanged += UpdateScrap;
     }
 
     private void OnDisable()
     {
+        if (wallet != null) wallet.OnScrapChanged -= UpdateScrap;
+
         if (!GameManager.HasInstance) return;
 
         GameManager gm = GameManager.Instance;
         gm.OnWaveChanged -= UpdateWave;
-        gm.OnScrapChanged -= UpdateScrap;
         gm.OnStateChanged -= UpdateState;
     }
 
@@ -32,7 +34,7 @@ public class HUD : MonoBehaviour
     {
         GameManager gm = GameManager.Instance;
         UpdateWave(gm.Wave, gm.TotalWaves);
-        UpdateScrap(gm.Scrap);
+        UpdateScrap(wallet.Scrap);
         UpdateState(gm.State);
     }
 

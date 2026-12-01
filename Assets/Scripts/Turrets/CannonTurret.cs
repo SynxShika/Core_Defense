@@ -6,6 +6,6 @@ public class CannonTurret : Turret
 
     protected override void Fire()
     {
-        Instantiate(shellPrefab, firePoint.position, head.rotation);
+        Pooling.Spawn(shellPrefab, firePoint.position, head.rotation);
     }
 }

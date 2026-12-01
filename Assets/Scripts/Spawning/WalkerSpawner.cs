@@ -6,6 +6,6 @@ public class WalkerSpawner : EnemySpawner
 
     public override Enemy SpawnEnemy(Vector2 position)
     {
-        return Instantiate(walkerPrefab, position, Quaternion.identity);
+        return Pooling.Spawn(walkerPrefab, position, Quaternion.identity);
     }
 }

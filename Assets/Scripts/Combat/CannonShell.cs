@@ -1,19 +1,32 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class CannonShell : MonoBehaviour
+public class CannonShell : MonoBehaviour, IPoolable
 {
     [SerializeField] private float speed = 9f;
     [SerializeField] private int damage = 2;
     [SerializeField] private float splashRadius = 1.5f;
     [SerializeField] private float lifetime = 2f;
 
+    private Rigidbody2D _rb;
+    private float _explodeTime;
     private bool _exploded;
 
-    private void Start()
+    private void Awake()
     {
-        GetComponent<Rigidbody2D>().SetVelocity(transform.up * speed);
-        Invoke(nameof(Explode), lifetime);
+        _rb = GetComponent<Rigidbody2D>();
+    }
+
+    public void OnSpawned()
+    {
+        _exploded = false;
+        _rb.SetVelocity(transform.up * speed);
+        _explodeTime = Time.time + lifetime;
+    }
+
+    private void Update()
+    {
+        if (Time.time >= _explodeTime) Explode();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -33,7 +46,7 @@ public class CannonShell : MonoBehaviour
                 health.TakeDamage(damage);
         }
 
-        Destroy(gameObject);
+        Pooling.Despawn(gameObject);
     }
 
     private void OnDrawGizmosSelected()

@@ -6,6 +6,6 @@ public class GunTurret : Turret
 
     protected override void Fire()
     {
-        Instantiate(bulletPrefab, firePoint.position, head.rotation);
+        Pooling.Spawn(bulletPrefab, firePoint.position, head.rotation);
     }
 }

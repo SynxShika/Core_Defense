@@ -56,7 +56,7 @@ public class PlayerController : MonoBehaviour
         if (Time.time < _nextFireTime) return;
 
         _nextFireTime = Time.time + 1f / fireRate;
-        Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+        Pooling.Spawn(bulletPrefab, firePoint.position, firePoint.rotation);
     }
 
     public void Dash()

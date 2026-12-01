@@ -6,6 +6,6 @@ public class BruteSpawner : EnemySpawner
 
     public override Enemy SpawnEnemy(Vector2 position)
     {
-        return Instantiate(brutePrefab, position, Quaternion.identity);
+        return Pooling.Spawn(brutePrefab, position, Quaternion.identity);
     }
 }

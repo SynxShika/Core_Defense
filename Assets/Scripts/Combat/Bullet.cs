@@ -1,17 +1,30 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class Bullet : MonoBehaviour
+public class Bullet : MonoBehaviour, IPoolable
 {
     [SerializeField] private float speed = 15f;
     [SerializeField] private int damage = 1;
     [SerializeField] private float lifetime = 2f;
     [SerializeField] private string targetTag = "Enemy";
 
-    private void Start()
+    private Rigidbody2D _rb;
+    private float _despawnTime;
+
+    private void Awake()
     {
-        GetComponent<Rigidbody2D>().SetVelocity(transform.up * speed);
-        Destroy(gameObject, lifetime); 
+        _rb = GetComponent<Rigidbody2D>();
+    }
+
+    public void OnSpawned()
+    {
+        _rb.SetVelocity(transform.up * speed);
+        _despawnTime = Time.time + lifetime;
+    }
+
+    private void Update()
+    {
+        if (Time.time >= _despawnTime) Pooling.Despawn(gameObject);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -20,11 +33,11 @@ public class Bullet : MonoBehaviour
         {
             if (other.TryGetComponent(out Health health))
                 health.TakeDamage(damage);
-            Destroy(gameObject);
+            Pooling.Despawn(gameObject);
         }
         else if (other.CompareTag("Wall"))
         {
-            Destroy(gameObject);
+            Pooling.Despawn(gameObject);
         }
     }
 }

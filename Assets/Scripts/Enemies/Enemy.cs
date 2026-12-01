@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Health))]
-public abstract class Enemy : MonoBehaviour
+public abstract class Enemy : MonoBehaviour, IPoolable
 {
     [Header("Stats")]
     [SerializeField] protected float moveSpeed = 2f;
@@ -52,6 +52,18 @@ public abstract class Enemy : MonoBehaviour
         _hasSteering = false;
     }
 
+    public void OnSpawned()
+    {
+        _removed = false;
+        _hasSteering = false;
+        _nextAttackTime = 0f;
+        SelfHealth.Revive();
+        Rb.SetVelocity(Vector2.zero);
+
+        CoreObjective core = GameManager.Instance.Core;
+        if (core != null) Target = core.transform;
+    }
+
     public void SetSteeringVelocity(Vector2 velocity)
     {
         _steeringVelocity = velocity;
@@ -98,11 +110,10 @@ public abstract class Enemy : MonoBehaviour
         if (_removed) return;
         _removed = true;
 
-        if (giveReward && GameManager.HasInstance)
-            GameManager.Instance.AddScrap(scrapReward);
+        if (giveReward) GameEvents.RaiseEnemyKilled(this);
 
         OnRemoved?.Invoke(this);
-        Destroy(gameObject);
+        Pooling.Despawn(gameObject);
     }
 
     private void HandleDied()
