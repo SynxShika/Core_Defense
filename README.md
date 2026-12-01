@@ -64,9 +64,6 @@ Improvement 4: The Factory spawners now create enemies from the object pool inst
 
 Why: a wave spawns and destroys dozens of enemies, which caused memory allocations. The Factory still decides which enemy to make, and the WaveManager code did not change, so the two patterns work together.
 
-Improvement 5: The C++ steering plugin is now measured against the C# version in the Profiler with a large number of enemies.
-
-Why: This proves the plugin helps, rather than just saying it should. If the DLL is missing, the game still runs on the C# version.
 
 5. Singleton - GameManager (improved)
 
