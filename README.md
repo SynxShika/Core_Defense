@@ -117,6 +117,7 @@ Benefit: smoother frame times in big waves, and new turret types reuse the same 
 
 10. Observer - Game events
 <img width="1568" height="634" alt="image" src="https://github.com/user-attachments/assets/dc72fdb5-572b-4282-9415-80e260fb12df" />
+<img width="841" height="475" alt="image" src="https://github.com/user-attachments/assets/b58698b4-d57f-44c0-b035-137d806ecfa3" />
 
 How: a static GameEvents hub raises EnemyKilled, WaveCleared and TurretPlaced. AchievementTracker (kills counter and achievement banners) and ScrapWallet (rewards) subscribe; the HUD and CommandInvoker also listen to GameManager events.
 
@@ -136,7 +137,29 @@ Benefit: predictable Build, Defend and end screens, and new phases can be added 
 
 12. Performance Profiling
 
+Tool: Unity Profiler. Test: a stress spawner fires 30 bullets every frame, once with pooling off and once with pooling on, with the same settings both times. I looked at the Hierarchy view and searched for "Instantiate".
 
+Before pooling (pool off):
+
+Instantiate calls per frame: 30
+
+Memory allocated per frame (GC Alloc): 4.5 KB
+
+Frame time: 15.99 ms
+
+<img width="1372" height="896" alt="image" src="https://github.com/user-attachments/assets/75a69faa-714e-4de6-81a6-51a1b10c506f" />
+
+After pooling (pool on):
+
+Instantiate calls per frame: 0
+
+Memory allocated per frame (GC Alloc): 0 KB
+
+Frame time: 5.20 ms
+
+<img width="1372" height="890" alt="image" src="https://github.com/user-attachments/assets/277fa4c9-0e6c-41a4-8cab-480035b9bde6" />
+
+Findings: With pooling, Instantiate calls dropped from 30 per frame to 0, and the memory garbage from Instantiate dropped from 4.5 KB to 0 B. The frame time in the frames I tested went from about 16 ms to about 5 ms, which is about 67 percent lower. The frame time changes from frame to frame, so these numbers are examples from my test.
 
 8. How to Run
 
