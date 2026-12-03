@@ -172,5 +172,5 @@ Download the zip from the latest Release, extract it, and run the .exe (Windows 
 Dylan Quan (100982485) – 100%. I declare that I am the sole member of this project and responsible for all submitted work.
 
 15. Credits
-- Unity 6 and TextMeshPro – Unity Technologies
-- INFR 3110U Lectures 03 and 06 (Singleton, Factory, Command, native plugins)
+- Unity 6, UnityEngine.Pool and TextMeshPro, Unity Technologies
+- INFR 3110U Lectures 03, 06 and 09 (Singleton, Factory, Command, native plugins, Observer, State, Object Pooling, Profiler)
