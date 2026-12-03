@@ -4,7 +4,7 @@ Final Project – INFR 3110U Game Engine Design & Implementation
 
 Name: Dylan Quan, ID: 100982485, Role: Solo dev
 
-Video:  | Build (Release):
+Video: https://youtu.be/u3146Oikjvc | Build (Release): https://github.com/SynxShika/Core_Defense/releases/tag/2.0
 
 1. Game Description
 
@@ -125,6 +125,8 @@ Why: enemies, turrets and the wave logic should not know about the UI, achieveme
 
 Benefit: progress tracking and feedback with no extra coupling; new listeners (sounds, cutscenes) can be added without touching gameplay code.
 
+<img width="484" height="148" alt="image" src="https://github.com/user-attachments/assets/126105b9-a032-4371-85ef-7e056c4b4710" />
+
 11. State – Game phases
 <img width="1252" height="346" alt="image" src="https://github.com/user-attachments/assets/0df4f0e1-f253-4ab1-a5d0-dff135294ce9" />
 <img width="1426" height="1336" alt="image" src="https://github.com/user-attachments/assets/6f28cc53-d449-44cb-aa5c-6d3cd453e0e1" />
@@ -161,14 +163,14 @@ Frame time: 5.20 ms
 
 Findings: With pooling, Instantiate calls dropped from 30 per frame to 0, and the memory garbage from Instantiate dropped from 4.5 KB to 0 B. The frame time in the frames I tested went from about 16 ms to about 5 ms, which is about 67 percent lower. The frame time changes from frame to frame, so these numbers are examples from my test.
 
-8. How to Run
+13. How to Run
 
 Download the zip from the latest Release, extract it, and run the .exe (Windows 10+, 64-bit).
 
-9. Contribution Statement
+14. Contribution Statement
 
 Dylan Quan (100982485) – 100%. I declare that I am the sole member of this project and responsible for all submitted work.
 
-10. Credits
+15. Credits
 - Unity 6 and TextMeshPro – Unity Technologies
 - INFR 3110U Lectures 03 and 06 (Singleton, Factory, Command, native plugins)
